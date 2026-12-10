@@ -12,11 +12,11 @@ let projects = [
     ],
     techStack: ["Kotlin Multiplatform", "Compose Multiplatform", "Coroutines", "Flows", "Firebase", "MVVM"],
     demoLink: "",
-    sourceLink: "https://github.com/chikhZE/smart-habit-tracker",
+    sourceLink: "https://github.com/chikhZE/habit-tracker-kmp",
     downloads: [
       { label: "Download APK", url: "https://github.com/chikhZE/habit-tracker-kmp/releases/download/1.5.0/Habit-Tracker-1.5.0V.apk", type: "apk" },
       { label: "Download Windows (.exe)", url: "https://github.com/chikhZE/habit-tracker-kmp/releases/download/1.5.0/HabitTracker-1.5.0.exe", type: "exe" },
-      { label: "Download Linux", url: "https://github.com/chikhZE/smart-habit-tracker/releases/latest", type: "linux" }
+      { label: "Download Linux", url: "https://github.com/chikhZE/habit-tracker-kmp/releases/latest", type: "linux" }
     ],
     right: false
   },
