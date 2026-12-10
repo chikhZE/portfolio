@@ -1,5 +1,26 @@
 let projects = [
   {
+    title: "Habit Tracker KMP (Mobile & Desktop)",
+    description: "Cross-platform habit tracking and productivity application built with Kotlin Multiplatform (KMP) and Compose Multiplatform, sharing core business logic and UI across Mobile and Desktop platforms with offline-first data handling and cloud sync.",
+    images: [
+      "assets/imgs/habit-app-1.png",
+      "assets/imgs/habit-app-3.png",
+      "assets/imgs/habit-app-4.png",
+      "assets/imgs/habit-app-5.png",
+      "assets/imgs/habit-app-6.png",
+      "assets/imgs/habit-app-7.png",
+    ],
+    techStack: ["Kotlin Multiplatform", "Compose Multiplatform", "Coroutines", "Flows", "Firebase", "MVVM"],
+    demoLink: "",
+    sourceLink: "https://github.com/chikhZE/smart-habit-tracker",
+    downloads: [
+      { label: "Download APK", url: "https://github.com/chikhZE/habit-tracker-kmp/releases/download/1.5.0/Habit-Tracker-1.5.0V.apk", type: "apk" },
+      { label: "Download Windows (.exe)", url: "https://github.com/chikhZE/habit-tracker-kmp/releases/download/1.5.0/HabitTracker-1.5.0.exe", type: "exe" },
+      { label: "Download Linux", url: "https://github.com/chikhZE/smart-habit-tracker/releases/latest", type: "linux" }
+    ],
+    right: false
+  },
+  {
     title: "USTHB L1 CS Student Companion App",
     description: `Overview: An Offline-First Android app for first-year CS students to access announcements, module resources, and study materials seamlessly.
 
@@ -17,14 +38,15 @@ Admin & Roadmap: Role-based Admin panel for publishing content, with upcoming mu
       "assets/imgs/CS6.png",
       "assets/imgs/CS7.png",
       "assets/imgs/CS8.png",
-
     ],
-    techStack: ["Kotlin", "Jetpack Compose", "Firebase Auth", "Firestore","Room DB", "MVVM","Offline-First Architecture"],
+    techStack: ["Kotlin", "Jetpack Compose", "Firebase Auth", "Firestore", "Room DB", "MVVM", "Offline-First Architecture"],
     demoLink: "",
     sourceLink: "https://github.com/chikhZE/app-cs-student",
-    right: false
+    downloads: [
+      { label: "Download APK", url: "https://github.com/chikhZE/app-cs-student/releases/download/1.2.0/sigl_L1_USTHB_V1.2.apk", type: "apk" }
+    ],
+    right: true
   },
-  
   {
     title: "Islamic Companion (Android Native - API)",
     description: "A beautiful, modern, and minimalist Islamic Android application engineered with an offline-first architecture. The app provides a distraction-free, calm environment for daily Dhikr, Hadith exploration, and Quranic supplications, respecting the user's focus and device resources.",
@@ -35,12 +57,14 @@ Admin & Roadmap: Role-based Admin panel for publishing content, with upcoming mu
       "assets/imgs/islamic-app-4.png",
       "assets/imgs/islamic-app-5.png",
       "assets/imgs/islamic-app-6.png",
-  
     ],
     techStack: ["Kotlin", "Jetpack Compose", "Retrofit", "REST API", "Coroutines"],
     demoLink: "",
     sourceLink: "https://github.com/chikhZE/IslamicApp",
-    right: true
+    downloads: [
+      { label: "Download APK", url: "https://github.com/chikhZE/IslamicApp/releases/download/1.0/Islamic-app-1.0.apk", type: "apk" }
+    ],
+    right: false
   },
   {
     title: "Baccalaureate & BEM Score Calculator",
@@ -58,34 +82,11 @@ Admin & Roadmap: Role-based Admin panel for publishing content, with upcoming mu
     techStack: ["Kotlin", "Jetpack Compose", "Clean Architecture", "State Management"],
     demoLink: "",
     sourceLink: "https://github.com/chikhZE/AlgerianScoreCounter",
-    right: false
-  },
-  {
-    title: "Habit Tracker & Productivity App",
-    description: "A feature-complete, production-ready Android habit-tracking app implementing local data` persistence with Room DB, scheduled background notifications via WorkManager, and dynamic user streak metrics.",
-    images: [
-      "assets/imgs/habit-app-1.png",
-      "assets/imgs/habit-app-3.png",
-      "https://placehold.co/600x400/1e1e1e/27C93F?text=On+Progress+....."
+    downloads: [
+      { label: "Download APK", url: "https://github.com/chikhZE/AlgerianScoreCounter/releases/download/1.0/algerian-scroe-1.0.apk", type: "apk" }
     ],
-    techStack: ["Kotlin", "Jetpack Compose", "Room DB", "WorkManager", "MVVM"],
-    demoLink: "",
-    sourceLink: "https://github.com/chikhZE/smart-habit-tracker",
     right: true
-  },
-  {
-    title: "Real-Time Chat & Cloud App",
-    description: "A cloud-enabled mobile application featuring real-time messaging, secure user authentication with Firebase Auth, and instant cloud data synchronization via Firestore.",
-    images: [
-      "https://placehold.co/600x400/1e1e1e/27C93F?text=Working+On+It+.....",
-      //"https://placehold.co/600x400/1e1e1e/27C93F?text=Firebase+Chat+2"
-    ],
-    techStack: ["Kotlin", "Jetpack Compose", "Firebase Auth", "Firestore"],
-    demoLink: "",
-    sourceLink: "https://github.com/chikhZE",
-    right: false
-  },
-  
+  }
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -96,17 +97,23 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((img, idx) => `<img src="${img}" class="slide ${idx === 0 ? 'active' : ''}" alt="${proj.title}">`)
       .join('');
 
-    const dotsHTML = proj.images.length > 1 
+    const dotsHTML = proj.images.length > 1
       ? `<div class="slider-dots">${proj.images.map((_, idx) => `<span class="dot ${idx === 0 ? 'active' : ''}"></span>`).join('')}</div>`
       : '';
 
-    const controlsHTML = proj.images.length > 1 
+    const controlsHTML = proj.images.length > 1
       ? `<button class="slider-btn prev-btn" aria-label="Previous">&lt;</button>
          <button class="slider-btn next-btn" aria-label="Next">&gt;</button>`
       : '';
 
-    const demoBtnHTML = proj.demoLink 
-      ? `<a class="button active" href="${proj.demoLink}" target="_blank">Live Demo</a>` 
+    const demoBtnHTML = proj.demoLink
+      ? `<a class="button active" href="${proj.demoLink}" target="_blank" rel="noopener noreferrer">Live Demo</a>`
+      : '';
+
+    const downloadBtnsHTML = Array.isArray(proj.downloads)
+      ? proj.downloads
+          .map(dl => `<a class="button download-btn ${dl.type || ''}" href="${dl.url}" target="_blank" rel="noopener noreferrer" download>${dl.label}</a>`)
+          .join('')
       : '';
 
     projectsContainer.innerHTML += `
@@ -126,7 +133,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${proj.description}</p>
           <div class="project-btns">
             ${demoBtnHTML}
-            <a class="button" href="${proj.sourceLink}" target="_blank">View Source</a>
+            <a class="button" href="${proj.sourceLink}" target="_blank" rel="noopener noreferrer">View Source</a>
+            ${downloadBtnsHTML}
           </div>
         </div>
       </div>
